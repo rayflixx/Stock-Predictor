@@ -1,0 +1,219 @@
+:root {
+  --primary-color: #00f2fe;
+  --secondary-color: #4facfe;
+  --bg-dark: #0f172a;
+  --card-bg: rgba(30, 41, 59, 0.7);
+  --text-white: #f8fafc;
+  --accent-red: #ef4444;
+  --accent-green: #22c55e;
+  --accent-yellow: #eab308;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--bg-dark);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(79, 172, 254, 0.15) 0, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(0, 242, 254, 0.15) 0, transparent 50%);
+  color: var(--text-white);
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+h1 {
+  font-size: 3rem;
+  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Upload Section */
+.upload-area {
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  padding: 3rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upload-area:hover {
+  border-color: var(--primary-color);
+  background: rgba(0, 242, 254, 0.05);
+}
+
+.upload-area i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--secondary-color);
+}
+
+#image-preview {
+  max-width: 100%;
+  border-radius: 0.8rem;
+  display: none;
+  margin-top: 1rem;
+}
+
+/* Lane Grid */
+.lane-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.lane-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 1rem;
+  text-align: center;
+}
+
+.lane-name {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+}
+
+.lane-count {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* Signal Display */
+.signal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.status-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.status-active { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
+.status-idle { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+
+.timer-box {
+  background: #000;
+  border: 4px solid #334155;
+  border-radius: 1rem;
+  padding: 2rem;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+#timer-display {
+  font-family: 'Digital-7', monospace;
+  font-size: 5rem;
+  color: var(--accent-red);
+  text-shadow: 0 0 20px var(--accent-red);
+}
+
+.lights {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  background: #1e293b;
+  padding: 1rem;
+  border-radius: 3rem;
+  width: 80px;
+  margin: 0 auto;
+}
+
+.light {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #334155;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.light.red.active { background: var(--accent-red); box-shadow: 0 0 25px var(--accent-red); }
+.light.yellow.active { background: var(--accent-yellow); box-shadow: 0 0 25px var(--accent-yellow); }
+.light.green.active { background: var(--accent-green); box-shadow: 0 0 25px var(--accent-green); }
+
+/* Buttons */
+.btn {
+  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+  color: var(--bg-dark);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+  transform: scale(1.02);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .dashboard { grid-template-columns: 1fr; }
+  body { padding: 1rem; }
+  h1 { font-size: 2rem; }
+}
