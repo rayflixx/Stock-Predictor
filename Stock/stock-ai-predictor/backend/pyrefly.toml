@@ -1,0 +1,5 @@
+[project]
+name = "stock-ai-predictor-backend"
+
+[environment]
+python_version = "3.12"

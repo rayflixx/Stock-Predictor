@@ -1,0 +1,23 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+python-dotenv
+pandas
+numpy
+scikit-learn
+xgboost
+yfinance
+openai
+websockets
+httpx
+pydantic
+joblib
+ta
+aiosqlite
+# Optional: install psycopg2-binary if using PostgreSQL
+# psycopg2-binary
+# Optional: install finnhub-python for live prices
+# finnhub-python
+
+statsmodels
+pmdarima
